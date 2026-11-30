@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var ctx = null, W = 0, H = 0;
+  var ctx = null, W = 0, H = 0, bw = 0, bh = 0;
   var TAU = Math.PI * 2;
   var gc = Object.create(null);
   var bg = { grad: null, nebula: null, stars: [] };
@@ -109,11 +109,12 @@
     hg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .16, W / 2, H / 2, Math.max(W, H) * .74);
     hg.addColorStop(0, 'rgba(255,61,110,0)');
     hg.addColorStop(1, 'rgba(255,61,110,1)');
+
+    bw = W; bh = H;
   }
 
   function resize(w, h) {
     W = w; H = h;
-    build();
   }
 
   function drawStars(f, sx, sy) {
@@ -514,7 +515,10 @@
 
   function draw(f) {
     ctx = f.ctx;
-    W = f.w; H = f.h;
+    if (f.w !== bw || f.h !== bh) {
+      W = f.w; H = f.h;
+      build();
+    }
     var p = f.player;
     var sx = f.shake ? rand(-f.shake, f.shake) : 0;
     var sy = f.shake ? rand(-f.shake, f.shake) : 0;
