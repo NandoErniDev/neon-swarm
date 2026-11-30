@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang='de'>
+<head>
+<meta charset='utf-8' />
+<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover' />
+<title>NEON SWARM — Arena-Survival</title>
+<meta name='description' content='NEON SWARM — Arena-Survival im Browser. Überlebe die Wellen, sammle Kristalle und werde stärker. Kein Download, kein Konto.' />
+<meta name='theme-color' content='#05060a' />
+<meta property='og:title' content='NEON SWARM' />
+<meta property='og:description' content='Arena-Survival im Browser. Kein Download, kein Konto.' />
+<meta property='og:type' content='website' />
+<link rel='stylesheet' href='style.css' />
+</head>
+<body>
+<canvas id='game' aria-label='Spielfeld'></canvas>
+
+<header class='hud'>
+  <div class='grp'>
+    <div class='stat'><span>Zeit</span><b id='hud-time'>0:00</b></div>
+    <div class='stat'><span>Kills</span><b id='hud-kills'>0</b></div>
+  </div>
+  <div class='grp right'>
+    <div class='stat'><span>Score</span><b id='hud-score'>0</b></div>
+    <div class='stat'><span>Level</span><b id='hud-level'>1</b></div>
+  </div>
+</header>
+
+<footer class='bars'>
+  <div class='bar xp'><i id='xp-fill'></i></div>
+  <div class='bar hp'><i id='hp-fill'></i></div>
+  <div class='bar-labels'><span id='hp-text'>100 / 100 LP</span><span id='hud-best'>Best 0</span></div>
+</footer>
+
+<section class='screen on' id='screen-start'>
+  <div class='panel'>
+    <p class='kicker'>naerdev.ch · Arena-Survival</p>
+    <h1>NEON<br /><em>SWARM</em></h1>
+    <p class='lede'>Der Schwarm kommt von allen Seiten. Deine Waffe zielt selbst — lauf, sammle Kristalle und werde schneller stärker als die Welle.</p>
+    <p class='keys'><span><b>WASD</b> / <b>Pfeile</b></span><span><b>Ziehen</b> auf Touch</span><span><b>P</b> Pause</span><span><b>M</b> Ton</span></p>
+    <button class='btn' id='btn-start' type='button'>Run starten</button>
+    <p class='best' id='start-best'>Bestleistung 0</p>
+  </div>
+</section>
+
+<section class='screen' id='screen-levelup'>
+  <div class='panel wide'>
+    <p class='kicker'>Level <span id='level-round'>2</span> · Upgrade wählen</p>
+    <h2>Was wird stärker?</h2>
+    <div class='cards' id='choices'></div>
+  </div>
+</section>
+
+<section class='screen' id='screen-pause'>
+  <div class='panel'>
+    <p class='kicker'>Pause</p>
+    <h2>Kurz durchatmen.</h2>
+    <p class='lede'>Der Schwarm wartet. Du auch.</p>
+    <button class='btn' id='btn-resume' type='button'>Weiter</button>
+    <button class='btn ghost' id='btn-quit' type='button'>Neu starten</button>
+  </div>
+</section>
+
+<section class='screen' id='screen-over'>
+  <div class='panel'>
+    <p class='kicker'>Run beendet</p>
+    <h2 class='score' id='over-score'>0</h2>
+    <p class='lede' id='over-stats'></p>
+    <p class='best' id='over-best'>Bestleistung 0</p>
+    <button class='btn' id='btn-again' type='button'>Nochmal</button>
+  </div>
+</section>
+
+<button class='mute' id='mute' type='button'>Ton an</button>
+
+<script src='game.js'></script>
+</body>
+</html>
